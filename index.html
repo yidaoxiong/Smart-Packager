@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>打托规划工具</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .canvas-container canvas { display: block; margin: 0 auto; }
+    body { font-size: 16px; }
+    @media (max-width: 640px) {
+      body { font-size: 14px; }
+      .stat-card .stat-num { font-size: 1.5rem !important; }
+      .section-title { font-size: 1rem !important; }
+      .btn-calc { font-size: 1.1rem !important; padding: 0.75rem !important; }
+      .canvas-wrap canvas { height: 220px !important; }
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen p-4 sm:p-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- 语言切换 -->
+    <div class="flex justify-end mb-3">
+      <select id="langSelect" class="text-base border rounded-lg px-3 py-2 bg-white">
+        <option value="zh">🇨🇳 中文</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="es">🇲🇽 Español</option>
+      </select>
+    </div>
+
+    <!-- 标题 -->
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-1">📦 <span data-i18n="title">打托规划工具</span></h1>
+    <p class="text-gray-500 mb-6 text-sm sm:text-base"><span data-i18n="subtitle">选择产品、输入数量、选择托盘，自动生成最优打托方案</span></p>
+
+    <!-- 输入区 -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+      <!-- 订单列表 -->
+      <div class="bg-white rounded-xl shadow p-4 sm:p-6 lg:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-bold text-lg text-gray-700 section-title">📦 <span data-i18n="ordersTitle">订单产品</span></h2>
+          <button id="addRowBtn" class="text-sm bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700" data-i18n="addRow">+ 添加产品</button>
+        </div>
+        <div id="ordersList" class="space-y-2">
+          <!-- 动态订单行 -->
+        </div>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm text-blue-600 hover:text-blue-800" data-i18n="addNewProduct">+ 手动录入新产品</summary>
+          <div class="mt-3 space-y-2">
+            <input id="newName" data-i18n-placeholder="prodName" placeholder="产品名称" class="w-full border rounded px-3 py-2 text-base">
+            <div class="grid grid-cols-3 gap-2">
+              <input id="newL" data-i18n-placeholder="dimL" placeholder="长cm" class="border rounded px-2 py-2 text-base text-center">
+              <input id="newW" data-i18n-placeholder="dimW" placeholder="宽cm" class="border rounded px-2 py-2 text-base text-center">
+              <input id="newH" data-i18n-placeholder="dimH" placeholder="高cm" class="border rounded px-2 py-2 text-base text-center">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="newWeight" data-i18n-placeholder="weight" placeholder="重量kg" class="border rounded px-2 py-2 text-base text-center">
+              <input id="newMaxStack" data-i18n-placeholder="maxStack" placeholder="最大层数" class="border rounded px-2 py-2 text-base text-center">
+            </div>
+            <button id="addProductBtn" class="w-full bg-blue-600 text-white rounded-lg px-3 py-2.5 text-base hover:bg-blue-700" data-i18n="addProduct">添加产品</button>
+          </div>
+        </details>
+      </div>
+
+      <!-- 托盘 + 操作 -->
+      <div class="space-y-4">
+        <div class="bg-white rounded-xl shadow p-4 sm:p-6">
+          <h2 class="font-bold text-lg mb-4 text-gray-700 section-title">🪵 <span data-i18n="pallet">托盘</span></h2>
+          <div class="mb-4">
+            <label class="block text-sm text-gray-600 mb-1" data-i18n="selectPallet">选择托盘</label>
+            <select id="palletSelect" class="w-full border rounded-lg px-3 py-2.5 text-base bg-white">
+            </select>
+          </div>
+          <details>
+            <summary class="cursor-pointer text-sm text-blue-600 hover:text-blue-800" data-i18n="addCustomPallet">+ 自定义托盘</summary>
+            <div class="mt-3 space-y-2">
+              <input id="palletName" data-i18n-placeholder="palletName" placeholder="托盘名称" class="w-full border rounded px-2 py-2 text-base">
+              <div class="grid grid-cols-3 gap-2">
+                <input id="palletL" data-i18n-placeholder="dimL" placeholder="长cm" class="border rounded px-2 py-2 text-base text-center">
+                <input id="palletW" data-i18n-placeholder="dimW" placeholder="宽cm" class="border rounded px-2 py-2 text-base text-center">
+                <input id="palletH" data-i18n-placeholder="dimH" placeholder="高cm" class="border rounded px-2 py-2 text-base text-center">
+              </div>
+              <input id="palletMaxLoad" data-i18n-placeholder="maxLoad" placeholder="最大载重 kg" class="w-full border rounded px-2 py-2 text-base">
+              <button id="addPalletBtn" class="w-full bg-green-600 text-white rounded-lg px-3 py-2.5 text-base hover:bg-green-700" data-i18n="addPallet">添加托盘</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-4 sm:p-6">
+          <button id="calcBtn" class="w-full bg-indigo-600 text-white rounded-xl px-4 py-4 text-lg font-bold hover:bg-indigo-700 transition btn-calc" data-i18n="calc">
+            计算打托方案
+          </button>
+          <div id="errorMsg" class="mt-3 text-red-500 text-sm text-center hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结果展示 -->
+    <div id="resultSection" class="hidden">
+      <!-- 托盘选择器 -->
+      <div class="flex items-center gap-3 mb-4 flex-wrap">
+        <span class="text-sm text-gray-600 font-medium" data-i18n="viewPallet">查看托盘：</span>
+        <select id="palletViewSelect" class="border rounded-lg px-3 py-2 text-base bg-white flex-1 min-w-48"></select>
+      </div>
+
+      <!-- 统计卡片 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+        <div class="bg-white rounded-xl shadow p-3 sm:p-4 text-center stat-card">
+          <div class="text-2xl sm:text-3xl font-bold text-indigo-600 stat-num" id="resPalletCount">-</div>
+          <div class="text-xs sm:text-sm text-gray-500" data-i18n="pallets">所需托盘数</div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-3 sm:p-4 text-center stat-card">
+          <div class="text-2xl sm:text-3xl font-bold text-green-600 stat-num" id="resTotalHeight">-</div>
+          <div class="text-xs sm:text-sm text-gray-500"><span data-i18n="totalHeight">总高</span> (cm)</div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-3 sm:p-4 text-center stat-card">
+          <div class="text-2xl sm:text-3xl font-bold text-orange-600 stat-num" id="resTotalWeight">-</div>
+          <div class="text-xs sm:text-sm text-gray-500"><span data-i18n="totalWeight">总重</span> (kg)</div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-3 sm:p-4 text-center stat-card">
+          <div class="text-2xl sm:text-3xl font-bold text-blue-600 stat-num" id="resUtilization">-</div>
+          <div class="text-xs sm:text-sm text-gray-500" data-i18n="utilization">利用率</div>
+        </div>
+      </div>
+
+      <!-- 图表 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+        <div class="bg-white rounded-xl shadow p-4 sm:p-6">
+          <h3 class="font-bold text-gray-700 mb-3 section-title">🔲 <span data-i18n="topView">俯视图</span></h3>
+          <div class="canvas-wrap">
+            <canvas id="topViewCanvas" width="400" height="280" class="w-full border rounded-lg bg-gray-50"></canvas>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl shadow p-4 sm:p-6">
+          <h3 class="font-bold text-gray-700 mb-3 section-title">📐 <span data-i18n="sideView">侧视图</span></h3>
+          <div class="canvas-wrap">
+            <canvas id="sideViewCanvas" width="400" height="280" class="w-full border rounded-lg bg-gray-50"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 方案明细 -->
+      <div class="bg-white rounded-xl shadow p-4 sm:p-6 mb-6">
+        <h3 class="font-bold text-gray-700 mb-4 section-title">📋 <span data-i18n="details">方案明细</span></h3>
+        <div id="solutionDetails" class="text-sm text-gray-600 space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-6 pt-4 border-t border-gray-300 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <img src="logo.svg" alt="SlashBro" width="100" height="33">
+      </div>
+      <span class="text-xs sm:text-sm text-gray-400">Developed by <span class="font-semibold text-indigo-400">SlashBro</span> 🔪</span>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
