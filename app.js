@@ -45,7 +45,21 @@ const hasLocalStorage = (() => {
 // --- i18n ---
 const I18N = {
   zh: {
+    plannerNav: '方案配置',
+    resultsNav: '结果预览',
+    heroEyebrow: 'Pallet Studio',
     title: '打托规划工具', subtitle: '选择产品、输入数量、选择托盘，自动生成最优打托方案',
+    startPlan: '开始规划',
+    viewResults: '查看结果',
+    heroPanelEyebrow: '精简工作流',
+    heroPanelTitle: '从订单到托盘，一屏完成。',
+    heroPanelText: '录入订单、选择托盘、生成可视化方案和明细，保持专注，不被界面打断。',
+    heroMetricProducts: '预置产品',
+    heroMetricPallets: '预置托盘',
+    heroMetricLanguages: '界面语言',
+    plannerEyebrow: 'Plan',
+    plannerHeadline: '配置订单和托盘',
+    plannerIntro: '在浅色画布里完成录入与选择，让决策更专注，信息更清晰。',
     product: '产品', quantity: '数量', pallet: '托盘', calc: '计算打托方案',
     addProduct: '添加产品', addPallet: '添加托盘', addRow: '添加产品',
     selectProduct: '— 选择产品 —', selectPallet: '— 选择托盘 —',
@@ -57,14 +71,47 @@ const I18N = {
     viewPallet: '查看托盘', topView: '俯视图', sideView: '侧视图',
     details: '方案明细', emptyPallet: '空托盘',
     ordersTitle: '订单产品', addNewProduct: '手动录入新产品',
+    ordersHeadline: '按订单录入产品和数量',
+    ordersIntro: '每一行代表一个订单项。选择产品并输入数量，系统会根据托盘规格自动计算方案。',
     selectPallet: '选择托盘', addCustomPallet: '自定义托盘',
+    palletHeadline: '选择一个承载基准',
+    palletIntro: '优先使用常用托盘，也可以补充自定义规格和最大载重。',
+    calcEyebrow: 'Calculate',
+    calcHeadline: '生成当前订单的打托方案',
+    calcIntro: '结果会显示托盘数、总高、总重和可视化摆放示意图。',
+    resultsEyebrow: 'Preview',
+    resultsHeadline: '打托结果与可视化',
+    resultsIntro: '在深色场景里查看方案细节，让关键指标和摆放结构更聚焦。',
+    topViewHeadline: '查看单层摆放方式',
+    sideViewHeadline: '查看整体堆叠高度',
+    detailsHeadline: '逐托盘查看装载摘要',
     prodName: '产品名称', palletName: '托盘名称',
     dimL: '长cm', dimW: '宽cm', dimH: '高cm',
     weight: '重量kg', maxStack: '最大层数', maxLoad: '最大载重 kg',
     unitDim: 'cm', unitWeight: 'kg', unitLoad: 'kg',
+    fillProductInfo: '请填写完整的产品信息',
+    fillPalletInfo: '请填写完整的托盘信息',
+    palletLabel: '托盘',
+    orderSummary: '订单汇总',
+    totalUnits: '总计',
+    perLayer: '每层',
   },
   en: {
+    plannerNav: 'Planner',
+    resultsNav: 'Results',
+    heroEyebrow: 'Pallet Studio',
     title: 'Pallet Packing Tool', subtitle: 'Select products, enter quantities and pallet type to generate optimal packing plans',
+    startPlan: 'Start Planning',
+    viewResults: 'View Results',
+    heroPanelEyebrow: 'Focused Workflow',
+    heroPanelTitle: 'From order to pallet, all in one screen.',
+    heroPanelText: 'Enter orders, choose a pallet, then review visuals and breakdowns without leaving the workflow.',
+    heroMetricProducts: 'Preset Products',
+    heroMetricPallets: 'Preset Pallets',
+    heroMetricLanguages: 'Languages',
+    plannerEyebrow: 'Plan',
+    plannerHeadline: 'Configure orders and pallets',
+    plannerIntro: 'Use a quiet light canvas for data entry so the packing decision stays clear and focused.',
     product: 'Product', quantity: 'Qty', pallet: 'Pallet', calc: 'Calculate Plan',
     addProduct: 'Add Product', addPallet: 'Add Pallet', addRow: 'Add Product',
     selectProduct: '— Select Product —', selectPallet: '— Select Pallet —',
@@ -76,14 +123,47 @@ const I18N = {
     viewPallet: 'View Pallet', topView: 'Top View', sideView: 'Side View',
     details: 'Plan Details', emptyPallet: 'Empty Pallet',
     ordersTitle: 'Order Products', addNewProduct: 'Add New Product',
+    ordersHeadline: 'Add products and quantities for this order',
+    ordersIntro: 'Each row is one order line. Pick a product, enter the quantity, and let the system calculate the best fit.',
     selectPallet: 'Select Pallet', addCustomPallet: 'Custom Pallet',
+    palletHeadline: 'Choose a base pallet',
+    palletIntro: 'Start with a common pallet type, or add your own dimensions and load limit.',
+    calcEyebrow: 'Calculate',
+    calcHeadline: 'Generate a packing plan for this order',
+    calcIntro: 'Results include pallet count, total height, total weight, and placement visuals.',
+    resultsEyebrow: 'Preview',
+    resultsHeadline: 'Packing results and visualization',
+    resultsIntro: 'Review the solution in a focused dark scene where key metrics and structure stand out.',
+    topViewHeadline: 'Inspect the layer layout',
+    sideViewHeadline: 'Inspect the stacked height',
+    detailsHeadline: 'Review each pallet summary',
     prodName: 'Product Name', palletName: 'Pallet Name',
     dimL: 'L (cm)', dimW: 'W (cm)', dimH: 'H (cm)',
     weight: 'Weight (kg)', maxStack: 'Max Stack', maxLoad: 'Max Load (kg)',
     unitDim: 'cm', unitWeight: 'kg', unitLoad: 'kg',
+    fillProductInfo: 'Please complete the product information',
+    fillPalletInfo: 'Please complete the pallet information',
+    palletLabel: 'Pallet',
+    orderSummary: 'Order Summary',
+    totalUnits: 'Total',
+    perLayer: 'per layer',
   },
   es: {
+    plannerNav: 'Plan',
+    resultsNav: 'Resultados',
+    heroEyebrow: 'Pallet Studio',
     title: 'Herramienta de Empaletado', subtitle: 'Seleccione productos, cantidades y tipo de paleta para generar planes óptimos',
+    startPlan: 'Comenzar',
+    viewResults: 'Ver Resultados',
+    heroPanelEyebrow: 'Flujo Claro',
+    heroPanelTitle: 'Del pedido a la paleta, en una sola pantalla.',
+    heroPanelText: 'Capture pedidos, seleccione la paleta y revise visuales y detalles sin romper el flujo.',
+    heroMetricProducts: 'Productos Base',
+    heroMetricPallets: 'Paletas Base',
+    heroMetricLanguages: 'Idiomas',
+    plannerEyebrow: 'Plan',
+    plannerHeadline: 'Configure pedidos y paletas',
+    plannerIntro: 'Trabaje sobre una superficie clara para que la captura y la decisión se mantengan enfocadas.',
     product: 'Producto', quantity: 'Cant.', pallet: 'Paleta', calc: 'Calcular Plan',
     addProduct: 'Agregar Producto', addPallet: 'Agregar Paleta', addRow: 'Agregar Producto',
     selectProduct: '— Seleccionar —', selectPallet: '— Seleccionar Paleta —',
@@ -95,18 +175,90 @@ const I18N = {
     viewPallet: 'Ver Paleta', topView: 'Vista Superior', sideView: 'Vista Lateral',
     details: 'Detalles del Plan', emptyPallet: 'Paleta Vacía',
     ordersTitle: 'Productos del Pedido', addNewProduct: 'Agregar Nuevo Producto',
+    ordersHeadline: 'Agregue productos y cantidades del pedido',
+    ordersIntro: 'Cada fila representa una línea del pedido. Seleccione un producto, ingrese la cantidad y calcule el mejor acomodo.',
     selectPallet: 'Seleccionar Paleta', addCustomPallet: 'Paleta Personalizada',
+    palletHeadline: 'Elija una paleta base',
+    palletIntro: 'Comience con una paleta común o agregue sus propias dimensiones y carga máxima.',
+    calcEyebrow: 'Calcular',
+    calcHeadline: 'Generar el plan de empaletado',
+    calcIntro: 'El resultado incluye número de paletas, altura total, peso total y visualización de acomodo.',
+    resultsEyebrow: 'Vista',
+    resultsHeadline: 'Resultados y visualización',
+    resultsIntro: 'Revise la solución en un entorno oscuro donde destaquen las métricas y la estructura.',
+    topViewHeadline: 'Revise la distribución por nivel',
+    sideViewHeadline: 'Revise la altura total apilada',
+    detailsHeadline: 'Revise el resumen por paleta',
     prodName: 'Nombre del Producto', palletName: 'Nombre de la Paleta',
     dimL: 'Largo (cm)', dimW: 'Ancho (cm)', dimH: 'Alto (cm)',
     weight: 'Peso (kg)', maxStack: 'Capas Máx.', maxLoad: 'Carga Máx. (kg)',
     unitDim: 'cm', unitWeight: 'kg', unitLoad: 'kg',
+    fillProductInfo: 'Complete la información del producto',
+    fillPalletInfo: 'Complete la información de la paleta',
+    palletLabel: 'Paleta',
+    orderSummary: 'Resumen del Pedido',
+    totalUnits: 'Total',
+    perLayer: 'por nivel',
   },
 };
 
 let _currentLang = 'zh';
+let _lastOrders = [];
+
+const PRESET_PALLET_LABELS = {
+  '美标 48"×40"': {
+    zh: '美标 48"×40"',
+    en: 'US Standard 48"×40"',
+    es: 'Estándar EUA 48"×40"',
+  },
+  '美标 48"×48"': {
+    zh: '美标 48"×48"',
+    en: 'US Standard 48"×48"',
+    es: 'Estándar EUA 48"×48"',
+  },
+  '欧标 EUR': {
+    zh: '欧标 EUR',
+    en: 'Euro EUR',
+    es: 'Euro EUR',
+  },
+  '非标 160×122': {
+    zh: '非标 160×122',
+    en: 'Custom 160×122',
+    es: 'Personalizada 160×122',
+  },
+  '非标 198×120': {
+    zh: '非标 198×120',
+    en: 'Custom 198×120',
+    es: 'Personalizada 198×120',
+  },
+};
+
+function t(key) {
+  return I18N[_currentLang][key] || key;
+}
+
+function displayPalletName(name) {
+  return PRESET_PALLET_LABELS[name]?.[_currentLang] || name;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function setTextIfPresent(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
 
 function applyI18n(lang) {
   _currentLang = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  document.title = t('title');
   // textContent
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
@@ -124,13 +276,14 @@ function applyI18n(lang) {
   document.querySelectorAll('[id^="order-qty-"]').forEach(input => {
     input.placeholder = I18N[lang].quantity;
   });
-  // 统计卡片标签
-  const cards = document.querySelectorAll('#resultSection .text-sm.text-gray-500');
-  if (cards.length >= 4) {
-    cards[0].textContent = I18N[lang].pallets;
-    cards[1].textContent = I18N[lang].totalHeight + ' (cm)';
-    cards[2].textContent = I18N[lang].totalWeight + ' (kg)';
-    cards[3].textContent = I18N[lang].utilization;
+  setTextIfPresent('heroPanelEyebrowText', t('heroPanelEyebrow'));
+  setTextIfPresent('heroPanelTitleText', t('heroPanelTitle'));
+  setTextIfPresent('heroPanelBodyText', t('heroPanelText'));
+  setTextIfPresent('heroMetricProductsText', t('heroMetricProducts'));
+  setTextIfPresent('heroMetricPalletsText', t('heroMetricPallets'));
+  setTextIfPresent('heroMetricLanguagesText', t('heroMetricLanguages'));
+  if (_lastSolutions.length && _lastPallet && _lastOrders.length) {
+    showResults(_lastSolutions, _lastPallet, _lastOrders);
   }
 }
 
@@ -201,10 +354,10 @@ let _lastPallet = null;
 
 function buildProductOptions(selectedName = '') {
   const u = I18N[_currentLang];
-  let html = `<option value="">${u.selectProduct}</option>`;
+  let html = `<option value="">${escapeHtml(u.selectProduct)}</option>`;
   productLib.getAll().forEach(p => {
     const sel = p.name === selectedName ? 'selected' : '';
-    html += `<option value="${p.name}" ${sel}>${p.name} (${p.length}×${p.width}×${p.height}${u.unitDim}, ${p.weight}${u.unitWeight})</option>`;
+    html += `<option value="${escapeHtml(p.name)}" ${sel}>${escapeHtml(p.name)} (${p.length}×${p.width}×${p.height}${u.unitDim}, ${p.weight}${u.unitWeight})</option>`;
   });
   return html;
 }
@@ -220,14 +373,14 @@ function addOrderRow(productName = '', quantity = '') {
   const container = document.getElementById('ordersList');
   const id = rowCounter++;
   const row = document.createElement('div');
-  row.className = 'flex items-center gap-2 bg-gray-50 rounded-lg p-2';
+  row.className = 'order-row';
   row.id = `order-row-${id}`;
   row.innerHTML = `
-    <select id="order-prod-${id}" class="flex-1 border rounded-lg px-2 py-1.5 text-sm product-select">
+    <select id="order-prod-${id}" class="field-input field-input-wide product-select">
       ${buildProductOptions(productName)}
     </select>
-    <input id="order-qty-${id}" type="number" min="1" placeholder="${I18N[_currentLang].quantity}" value="${quantity}" class="w-20 border rounded-lg px-2 py-1.5 text-sm text-center">
-    <button class="text-red-400 hover:text-red-600 font-bold px-2" onclick="removeOrderRow(${id})">✕</button>
+    <input id="order-qty-${id}" type="number" min="1" placeholder="${escapeHtml(I18N[_currentLang].quantity)}" value="${escapeHtml(quantity)}" class="field-input field-input-center">
+    <button class="order-remove" type="button" aria-label="Remove row" onclick="removeOrderRow(${id})">×</button>
   `;
   container.appendChild(row);
 }
@@ -271,7 +424,7 @@ function populatePallets() {
   palletLib.getAll().forEach(p => {
     const opt = document.createElement('option');
     opt.value = p.name;
-    opt.textContent = `${p.name} (${p.length}×${p.width}×${p.height}${u.unitDim}, ≤${p.maxLoad}${u.unitLoad})`;
+    opt.textContent = `${displayPalletName(p.name)} (${p.length}×${p.width}×${p.height}${u.unitDim}, ≤${p.maxLoad}${u.unitLoad})`;
     sel.appendChild(opt);
   });
 }
@@ -299,7 +452,7 @@ function bindEvents() {
     const h = parseFloat(document.getElementById('newH').value);
     const wt = parseFloat(document.getElementById('newWeight').value);
     const ms = parseInt(document.getElementById('newMaxStack').value) || 4;
-    if (!name || isNaN(l) || isNaN(w) || isNaN(h) || isNaN(wt)) { alert('请填写完整的产品信息'); return; }
+    if (!name || isNaN(l) || isNaN(w) || isNaN(h) || isNaN(wt)) { alert(t('fillProductInfo')); return; }
     productLib.addProduct(new Product(name, l, w, h, wt, ms));
     refreshAllProductSelects(name);
     ['newName','newL','newW','newH','newWeight','newMaxStack'].forEach(id => document.getElementById(id).value = '');
@@ -311,7 +464,7 @@ function bindEvents() {
     const w = parseFloat(document.getElementById('palletW').value);
     const h = parseFloat(document.getElementById('palletH').value);
     const ml = parseFloat(document.getElementById('palletMaxLoad').value);
-    if (!name || isNaN(l) || isNaN(w) || isNaN(h) || isNaN(ml)) { alert('请填写完整的托盘信息'); return; }
+    if (!name || isNaN(l) || isNaN(w) || isNaN(h) || isNaN(ml)) { alert(t('fillPalletInfo')); return; }
     palletLib.addPallet(new Pallet(name, l, w, h, ml));
     populatePallets();
     document.getElementById('palletSelect').value = name;
@@ -330,17 +483,17 @@ function calculate() {
   const palletName = document.getElementById('palletSelect').value;
 
   if (orders.length === 0) {
-    errEl.textContent = '请至少添加一个产品及数量';
+    errEl.textContent = t('noOrders');
     errEl.classList.remove('hidden');
     return;
   }
   if (!palletName) {
-    errEl.textContent = '请选择托盘';
+    errEl.textContent = t('noPallet');
     errEl.classList.remove('hidden');
     return;
   }
   if (orders.some(o => !o.product)) {
-    errEl.textContent = '有产品未找到，请检查选择';
+    errEl.textContent = t('invalidProduct');
     errEl.classList.remove('hidden');
     return;
   }
@@ -349,43 +502,52 @@ function calculate() {
   const solutions = algo.pack(orders, pallet, palletLib.getAll());
   _lastSolutions = solutions;
   _lastPallet = pallet;
+  _lastOrders = orders;
   showResults(solutions, pallet, orders);
+  document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function renderPalletView(idx) {
   const sol = _lastSolutions[idx];
   if (!sol) return;
   const pallet = sol.pallet;
-  console.log('renderPalletView idx=' + idx + ' pallet=' + pallet.name + ' dims=' + pallet.length + 'x' + pallet.width);
+  const canvasLabels = {
+    emptyPallet: t('emptyPallet'),
+    unitDim: t('unitDim'),
+    unitWeight: t('unitWeight'),
+    totalBoxes: t('totalBoxes'),
+    layer: t('layer'),
+    landscape: t('landscape'),
+    portrait: t('portrait'),
+    totalHeight: t('totalHeight'),
+    totalWeight: t('totalWeight'),
+    palletName: displayPalletName(pallet.name),
+  };
   document.getElementById('resTotalHeight').textContent = sol.totalHeight.toFixed(1);
   document.getElementById('resTotalWeight').textContent = sol.totalWeight.toFixed(1);
   document.getElementById('resUtilization').textContent = sol.utilization.toFixed(1) + '%';
   const topCanvas = document.getElementById('topViewCanvas');
   const sideCanvas = document.getElementById('sideViewCanvas');
-  if (sol.layers.length > 0) {
-    drawTopView(topCanvas, pallet, sol.layers[0]);
-    drawSideView(sideCanvas, pallet, sol);
-  }
+  drawTopView(topCanvas, pallet, sol.layers[0] || null, canvasLabels);
+  drawSideView(sideCanvas, pallet, sol, canvasLabels);
 }
 
 function showResults(solutions, pallet, orders) {
   document.getElementById('resultSection').classList.remove('hidden');
-  const first = solutions[0];
+  const totalBoxes = orders.reduce((sum, order) => sum + order.quantity, 0);
 
   // 托盘选择器
   const sel = document.getElementById('palletViewSelect');
   sel.innerHTML = solutions.map((_, i) => {
     const s = solutions[i];
-    return `<option value="${i}">托盘 ${i + 1} — ${s.pallet.name} (${s.pallet.length}×${s.pallet.width}×${s.pallet.height}${I18N[_currentLang].unitDim}) — ${s.totalBoxCount}${I18N[_currentLang].totalBoxes}/${s.layers.length}${I18N[_currentLang].layer}</option>`;
+    return `<option value="${i}">${t('palletLabel')} ${i + 1} · ${escapeHtml(displayPalletName(s.pallet.name))} · ${s.totalBoxCount}${t('totalBoxes')} / ${s.layers.length}${t('layer')}</option>`;
   }).join('');
 
   // 强制重绑定 onchange
-  sel.onchange = null;
-  sel.addEventListener('change', function() {
+  sel.onchange = function() {
     const idx = parseInt(this.value);
-    console.log('切换到托盘 idx=' + idx + ', pallet=' + (_lastSolutions[idx] ? _lastSolutions[idx].pallet.name : 'n/a'));
     renderPalletView(idx);
-  });
+  };
 
   // 汇总统计
   document.getElementById('resPalletCount').textContent = solutions.length;
@@ -394,21 +556,27 @@ function showResults(solutions, pallet, orders) {
   // 明细
   const details = document.getElementById('solutionDetails');
   details.innerHTML = `
-    <div class="mb-3 p-3 bg-indigo-50 rounded-lg">
-      <strong>📦 订单汇总：</strong>${orders.map(o => `${o.product.name} × ${o.quantity}`).join(' + ')} = <strong>${orders.reduce((s, o) => s + o.quantity, 0)} 箱</strong>
+    <div class="solution-summary">
+      <strong>${t('orderSummary')}</strong>
+      <span>${orders.map(o => `${escapeHtml(o.product.name)} × ${o.quantity}`).join(' + ')}</span>
+      <strong>${t('totalUnits')}: ${totalBoxes} ${t('totalBoxes')}</strong>
     </div>
     ${solutions.map((sol, i) => `
-      <div class="border-b py-3">
-        <div class="font-bold text-gray-800">🪵 托盘 ${i + 1}（${sol.pallet.name}）：${sol.totalBoxCount} 箱 | 总高 ${sol.totalHeight.toFixed(1)}cm | 总重 ${sol.totalWeight.toFixed(1)}kg | 利用率 ${sol.utilization.toFixed(1)}%</div>
-        <div class="ml-4 mt-1 space-y-1">
+      <article class="solution-item">
+        <div class="solution-item-header">
+          <h4 class="solution-item-title">${t('palletLabel')} ${i + 1} · ${escapeHtml(displayPalletName(sol.pallet.name))}</h4>
+          <strong>${sol.totalBoxCount}${t('totalBoxes')}</strong>
+        </div>
+        <p class="solution-item-meta">${t('totalHeight')} ${sol.totalHeight.toFixed(1)}${t('unitDim')} · ${t('totalWeight')} ${sol.totalWeight.toFixed(1)}${t('unitWeight')} · ${t('utilization')} ${sol.utilization.toFixed(1)}%</p>
+        <div class="solution-layers">
           ${sol.layers.map((l, li) => `
-            <div class="text-gray-600">
-              第${li + 1}层：<span class="text-blue-600 font-medium">${l.count} 箱 × ${l.product.name}</span>
-              (${l.orientation === 'landscape' ? '横放' : '竖放'} ${l.itemLength}×${l.itemWidth}cm, 高${l.product.height}cm)
+            <div class="solution-layer">
+              <strong>${t('layer')} ${li + 1}</strong>
+              <span>${l.count} ${t('totalBoxes')} × ${escapeHtml(l.product.name)} · ${l.orientation === 'landscape' ? t('landscape') : t('portrait')} · ${l.itemLength}×${l.itemWidth}${t('unitDim')} · ${t('perLayer')}</span>
             </div>
           `).join('')}
         </div>
-      </div>
+      </article>
     `).join('')}
   `;
 }

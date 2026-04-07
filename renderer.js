@@ -5,11 +5,25 @@ import { Product, Pallet } from './models.js';
  */
 
 const COLORS = [
-  '#3B82F6', '#EF4444', '#10B981', '#F59E0B',
-  '#8B5CF6', '#EC4899', '#06B6D4', '#84CC16',
+  '#0071E3', '#2997FF', '#5AC8FA', '#0A84FF',
+  '#7DC2FF', '#64D2FF', '#40C8E0', '#9BD6FF',
 ];
 
-function drawTopView(canvas, pallet, layerItem) {
+const CANVAS_TEXT = '#F5F5F7';
+const CANVAS_MUTED = 'rgba(245, 245, 247, 0.72)';
+const CANVAS_SURFACE = '#1D1D1F';
+const CANVAS_PALLET = '#D2D2D7';
+const CANVAS_STROKE = 'rgba(255, 255, 255, 0.16)';
+
+function drawTopView(canvas, pallet, layerItem, labels = {}) {
+  const text = {
+    emptyPallet: labels.emptyPallet || '空托盘',
+    unitDim: labels.unitDim || 'cm',
+    totalBoxes: labels.totalBoxes || '箱',
+    layer: labels.layer || '层',
+    landscape: labels.landscape || '横放',
+    portrait: labels.portrait || '竖放',
+  };
   const ctx = canvas.getContext('2d');
   const w = canvas.width;
   const h = canvas.height;
@@ -17,8 +31,8 @@ function drawTopView(canvas, pallet, layerItem) {
   ctx.clearRect(0, 0, w, h);
 
   if (!pallet || typeof pallet.length !== 'number' || typeof pallet.width !== 'number') {
-    ctx.fillStyle = '#999';
-    ctx.font = '12px sans-serif';
+    ctx.fillStyle = CANVAS_MUTED;
+    ctx.font = '12px "SF Pro Text", "Helvetica Neue", Arial, sans-serif';
     ctx.fillText('Invalid pallet data', 10, 20);
     return;
   }
@@ -35,17 +49,17 @@ function drawTopView(canvas, pallet, layerItem) {
   const offsetY = (h - drawW) / 2;
 
   // 托盘底板
-  ctx.fillStyle = '#D1D5DB';
+  ctx.fillStyle = CANVAS_PALLET;
   ctx.fillRect(offsetX, offsetY, drawL, drawW);
-  ctx.strokeStyle = '#6B7280';
+  ctx.strokeStyle = CANVAS_STROKE;
   ctx.lineWidth = 2;
   ctx.strokeRect(offsetX, offsetY, drawL, drawW);
 
   if (!layerItem || layerItem.count === 0) {
-    ctx.fillStyle = '#9CA3AF';
-    ctx.font = '14px sans-serif';
+    ctx.fillStyle = CANVAS_MUTED;
+    ctx.font = '14px "SF Pro Text", "Helvetica Neue", Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('空托盘', w / 2, h / 2);
+    ctx.fillText(text.emptyPallet, w / 2, h / 2);
     return;
   }
 
@@ -63,12 +77,12 @@ function drawTopView(canvas, pallet, layerItem) {
     while (x + boxL <= offsetX + drawL + 0.5 && placed < count) {
       ctx.fillStyle = color;
       ctx.fillRect(x, y, boxL - 1, boxW - 1);
-      ctx.strokeStyle = '#1E40AF';
+      ctx.strokeStyle = CANVAS_SURFACE;
       ctx.lineWidth = 1;
       ctx.strokeRect(x, y, boxL - 1, boxW - 1);
       if (boxL > 30 && boxW > 20) {
         ctx.fillStyle = '#fff';
-        ctx.font = '10px sans-serif';
+        ctx.font = '10px "SF Pro Text", "Helvetica Neue", Arial, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(`${layerItem.product.length}×${layerItem.product.width}`, x + boxL / 2, y + boxW / 2 + 4);
       }
@@ -79,15 +93,22 @@ function drawTopView(canvas, pallet, layerItem) {
   }
 
   // 标注托盘尺寸
-  ctx.fillStyle = '#374151';
-  ctx.font = 'bold 12px sans-serif';
+  ctx.fillStyle = CANVAS_TEXT;
+  ctx.font = '600 12px "SF Pro Text", "Helvetica Neue", Arial, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText(`${pallet.length}×${pallet.width} cm`, offsetX, offsetY - 5);
+  ctx.fillText(`${pallet.length}×${pallet.width} ${text.unitDim}`, offsetX, offsetY - 5);
   ctx.textAlign = 'right';
-  ctx.fillText(`${layerItem.count} 箱/层 · ${layerItem.orientation === 'landscape' ? '横放' : '竖放'}`, offsetX + drawL, offsetY - 5);
+  ctx.fillText(`${layerItem.count} ${text.totalBoxes}/${text.layer} · ${layerItem.orientation === 'landscape' ? text.landscape : text.portrait}`, offsetX + drawL, offsetY - 5);
 }
 
-function drawSideView(canvas, pallet, solution) {
+function drawSideView(canvas, pallet, solution, labels = {}) {
+  const text = {
+    totalHeight: labels.totalHeight || '总高',
+    totalWeight: labels.totalWeight || '总重',
+    unitDim: labels.unitDim || 'cm',
+    unitWeight: labels.unitWeight || 'kg',
+    palletName: labels.palletName || pallet.name,
+  };
   const ctx = canvas.getContext('2d');
   const w = canvas.width;
   const h = canvas.height;
@@ -95,8 +116,8 @@ function drawSideView(canvas, pallet, solution) {
   ctx.clearRect(0, 0, w, h);
 
   if (!pallet || !solution || typeof solution.totalHeight !== 'number') {
-    ctx.fillStyle = '#999';
-    ctx.font = '12px sans-serif';
+    ctx.fillStyle = CANVAS_MUTED;
+    ctx.font = '12px "SF Pro Text", "Helvetica Neue", Arial, sans-serif';
     ctx.fillText('Invalid data', 10, 20);
     return;
   }
@@ -117,17 +138,17 @@ function drawSideView(canvas, pallet, solution) {
   const palletTopY = palletBottomY - drawPalletH;
 
   // 托盘底板
-  ctx.fillStyle = '#D1D5DB';
+  ctx.fillStyle = CANVAS_PALLET;
   ctx.fillRect(drawPalletX, palletTopY, drawPalletW, drawPalletH);
-  ctx.strokeStyle = '#6B7280';
+  ctx.strokeStyle = CANVAS_STROKE;
   ctx.lineWidth = 2;
   ctx.strokeRect(drawPalletX, palletTopY, drawPalletW, drawPalletH);
 
   // 托盘标注
-  ctx.fillStyle = '#374151';
-  ctx.font = '10px sans-serif';
+  ctx.fillStyle = CANVAS_MUTED;
+  ctx.font = '10px "SF Pro Text", "Helvetica Neue", Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(`${pallet.name} ${pallet.length}×${pallet.width}×${pallet.height}cm`, drawPalletX + drawPalletW / 2, palletTopY - 4);
+  ctx.fillText(`${text.palletName} ${pallet.length}×${pallet.width}×${pallet.height}${text.unitDim}`, drawPalletX + drawPalletW / 2, palletTopY - 4);
 
   // 画箱子层（从托盘顶部往上堆）
   let currentTopY = palletTopY;
@@ -149,7 +170,7 @@ function drawSideView(canvas, pallet, solution) {
 
       ctx.fillStyle = COLORS[idx % COLORS.length];
       ctx.fillRect(bx, by, boxW - 1, boxH - 1);
-      ctx.strokeStyle = '#1E40AF';
+      ctx.strokeStyle = CANVAS_SURFACE;
       ctx.lineWidth = 1;
       ctx.strokeRect(bx, by, boxW - 1, boxH - 1);
     }
@@ -158,11 +179,11 @@ function drawSideView(canvas, pallet, solution) {
   });
 
   // 标注
-  ctx.fillStyle = '#374151';
-  ctx.font = 'bold 12px sans-serif';
+  ctx.fillStyle = CANVAS_TEXT;
+  ctx.font = '600 12px "SF Pro Text", "Helvetica Neue", Arial, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText(`总高: ${solution.totalHeight.toFixed(0)} cm`, padding, padding + 12);
-  ctx.fillText(`总重: ${solution.totalWeight.toFixed(1)} kg`, padding, padding + 26);
+  ctx.fillText(`${text.totalHeight}: ${solution.totalHeight.toFixed(0)} ${text.unitDim}`, padding, padding + 12);
+  ctx.fillText(`${text.totalWeight}: ${solution.totalWeight.toFixed(1)} ${text.unitWeight}`, padding, padding + 26);
 }
 
 function maxBoxesPerLayer(itemL, itemW, palletL, palletW) {
