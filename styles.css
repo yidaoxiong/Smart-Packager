@@ -734,24 +734,100 @@ summary:focus-visible {
 
 @media (max-width: 640px) {
   body {
-    font-size: 15px;
+    font-size: 14px;
+  }
+
+  .nav-shell,
+  .section-shell,
+  .footer-shell {
+    width: min(980px, calc(100% - 20px));
+  }
+
+  .site-nav {
+    height: 42px;
+  }
+
+  .brand-mark,
+  .lang-select {
+    min-height: 30px;
+  }
+
+  .lang-select {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .hero-section,
+  .planner-section,
+  .results-section {
+    padding: 24px 0;
+  }
+
+  .hero-layout {
+    gap: 14px;
   }
 
   .hero-title {
-    font-size: 2.5rem;
+    font-size: 1.95rem;
   }
 
   .hero-subtitle,
   .section-copy,
   .panel-copy {
-    font-size: 17px;
+    font-size: 14px;
+    line-height: 1.34;
+  }
+
+  .eyebrow,
+  .panel-kicker {
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+
+  .cta-row {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .btn {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 14px;
+  }
+
+  .btn-compact {
+    min-height: 34px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+
+  .section-intro {
+    margin-bottom: 16px;
   }
 
   .panel,
   .visual-card,
   .details-card,
   .hero-panel {
-    padding: 22px 20px;
+    padding: 12px 10px;
+  }
+
+  .hero-panel-copy h2,
+  .section-title {
+    font-size: 1.45rem;
+  }
+
+  .panel-title,
+  .solution-item-title {
+    font-size: 16px;
+  }
+
+  .visual-title {
+    font-size: 18px;
+  }
+
+  .panel-head {
+    gap: 8px;
   }
 
   .order-row,
@@ -759,34 +835,160 @@ summary:focus-visible {
   .solution-summary,
   .solution-item-header,
   .footer-shell {
-    grid-template-columns: 1fr;
     flex-direction: column;
     align-items: stretch;
   }
 
   .order-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) 64px 32px;
+    gap: 6px;
+    padding: 6px;
   }
 
   .order-remove {
     border-radius: var(--radius-field);
+    min-height: 32px;
   }
 
+  .field-input {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .field-label {
+    margin: 10px 0 6px;
+  }
+
+  .orders-list,
+  .planner-side,
+  .visual-grid,
+  .solution-details {
+    gap: 8px;
+  }
+
+  .expander {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .expander-body,
   .triple-grid,
-  .double-grid,
+  .double-grid {
+    gap: 6px;
+  }
+
+  .triple-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .double-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .hero-metrics {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .metric-card,
+  .stat-card,
+  .solution-summary,
+  .solution-item {
+    padding: 10px;
+  }
+
+  .metric-value,
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .metric-label,
+  .stat-label {
+    margin-top: 3px;
+    font-size: 11px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .results-topbar,
+  .visual-head {
+    gap: 6px;
+    margin-bottom: 10px;
   }
 
   .visual-canvas {
-    min-height: 240px;
+    min-height: 150px;
   }
 
   .results-topbar {
     align-items: stretch;
+    margin-bottom: 10px;
   }
 
   .field-input-dark {
     min-width: 0;
+  }
+
+  .solution-item-meta {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .solution-layers {
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .solution-layer {
+    padding-top: 4px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .footer-shell {
+    min-height: 56px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-title {
+    font-size: 1.72rem;
+  }
+
+  .hero-panel-copy h2,
+  .section-title {
+    font-size: 1.3rem;
+  }
+
+  .btn {
+    min-height: 34px;
+    padding: 6px 12px;
+  }
+
+  .order-row {
+    grid-template-columns: minmax(0, 1fr) 58px 30px;
+  }
+
+  .metric-value,
+  .stat-value {
+    font-size: 21px;
+  }
+
+  .metric-label,
+  .stat-label,
+  .solution-item-meta,
+  .solution-layer {
+    font-size: 11px;
+  }
+
+  .visual-canvas {
+    min-height: 132px;
   }
 }
